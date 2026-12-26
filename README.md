@@ -25,3 +25,4 @@ I decided to make it my own way of expressing love and appreciation for my famil
 - Hack Club Programme Advent Day 5 beginner guide was used in making of the website for guidance and steps to follow.
 - AI was used  for learning about HTML and CSS tags and syntax.
 - Pinterest was used to find inspiration for colour palette for the website.
+- AI was used for re writing messages and notes in the website. Time - 5 to 10 mins.
