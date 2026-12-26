@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Peekabo</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFF0F3;
+      background-size: 24px 24px;
+      text-align: center;
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 20px;
+      color: #1B4332;
+      margin: 0;
+      padding: 20px 20px 20px 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+    }
+
+    header h1 {
+      color: #C1121F;
+      text-shadow: 2px 2px 0px #FFFFFF;
+    }
+
+    header h1, header h2, footer p, header p {
+      margin: 4px 0;
+    }
+
+    aside {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 150px;
+      height: 100vh;
+      background-color: #1B4332;
+      color: #FFFFFF;
+      border-right: 5px solid #FF8FA3;
+      padding: 24px 14px;
+      text-align: left;
+    }
+
+    aside h2 {
+      margin: 0 0 12px;
+      color: #FFB3C1;
+    }
+
+    aside a {
+      display: block;
+      margin: 6px 0;
+      padding: 6px 10px;
+      color: #FFFFFF;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    aside a:hover {
+      background-color: #C1121F;
+      color: #FFFFFF;
+    }
+
+    main {
+      position: relative;
+      width: 460px;
+      height: 260px;
+      margin: auto;
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      background-color: #9E0B16;
+      background-image: url("https://transparenttextures.com");
+      border: 8px solid transparent;
+      border-image: repeating-linear-gradient(
+        45deg,
+        #FFFFFF 0 12px,
+        #C1121F 12px 24px,
+        #FF8FA3 24px 36px,
+        #2D6A4F 36px 48px
+      ) 8;
+      box-shadow: 0 10px 25px rgba(158, 11, 22, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .notebook {
+      width: 170px;
+      height: 205px;
+      background-color: #FFFFFF;
+      color: #1B4332;
+      border-left: 8px solid #2D6A4F;
+      border-top: 3px solid #FF8FA3;
+      border-right: 3px solid #FF8FA3;
+      border-bottom: 3px solid #FF8FA3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 20px 18px;
+      transform: rotate(-3deg);
+      box-shadow: inset 12px 0 15px -10px rgba(27, 67, 50, 0.4), 0 6px 14px rgba(0, 0, 0, 0.3);
+      pointer-events: auto;
+    }
+
+    .notebook h1 {
+      font-size: 24px;
+      margin: 0 0 10px;
+      color: #C1121F;
+      text-shadow: none;
+    }
+
+    .notebook p {
+      font-size: 16px;
+      line-height: 1.2;
+      margin: 0;
+      color: #1B4332;
+    }
+
+    .drawer {
+      position: absolute;
+      z-index: 1;
+      background-color: #FFFFFF;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(158, 11, 22, 0.2);
+      transition: 0.4s;
+    }
+
+    .drawer h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .drawer img {
+      max-width: 110px;
+      max-height: 110px;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .drawer figure {
+      margin: 0;
+    }
+
+    #top-drawer {
+      top: -12px;
+      left: 60px;
+      width: 340px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    #bottom-drawer {
+      bottom: 20px;
+      left: 60px;
+      width: 340px;
+      height: 200px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    #bottom-drawer::before {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 0;
+      width: 100%;
+      height: 35px;
+    }
+
+    #bottom-drawer article,
+    #bottom-drawer h2 {
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    #bottom-drawer:hover article,
+    #bottom-drawer:hover h2 {
+      opacity: 1;
+    }
+
+    #left-drawer {
+      top: 35px;
+      left: -12px;
+      width: 180px;
+      height: 190px;
+    }
+
+    #right-drawer {
+      top: 35px;
+      right: -12px;
+      width: 180px;
+      height: 190px;
+    }
+
+    .drawer:hover {
+      z-index: 3;
+    }
+
+    #top-drawer:hover {
+      top: -225px;
+    }
+
+    #bottom-drawer:hover {
+      bottom: -215px;
+      height: 225px;
+    }
+
+    #left-drawer:hover {
+      left: -190px;
+    }
+
+    #right-drawer:hover {
+      right: -190px;
+    }
+
+    footer {
+      width: 100%;
+      padding-top: 20px;
+      color: #C1121F;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Peekabo</h1>
+    <p>me and my favorite gang &lt;3</p>
+  </header>
+
+  <aside>
+    <h2>desks</h2>
+    <nav>
+      <a href="index.html">desk 1</a>
+      
+    </nav>
+  </aside>
+
+  <main>
+    <section>
+      <div class="notebook">
+        <header>
+          <h1>Come on in</h1>
+          <p>go on, check every drawer—there's a surprise waiting</p>
+        </header>
+      </div>
+    </section>
+
+    <div id="top-drawer" class="drawer">
+      <h2>To The Sister I Never Ordered</h2>
+      <article tabindex="0">
+        Dear Milli,<br>
+        You are genuinely the most annoying, frustrating, irritating person I know, and somehow you make it your life's mission to test my patience every single day.<br>
+        I don't know how someone can be this much of a headache, but then again, I guess that's what happens when we adopt random people into the family.<br>
+        But jokes aside, life would be so boring without you.<br>
+        No matter how much you annoy me, I love you more than you'll ever know.
+      </article>
+    </div>
+
+    <div id="left-drawer" class="drawer">
+      <figure>
+        <img src="us.png" alt="Your History">
+        <figcaption>Look who it is</figcaption>
+      </figure>
+      <p><a href="https://spotify.com" target="_blank" rel="noopener">StateSide - Alysa Liu</a></p>
+    </div>
+
+    <div id="right-drawer" class="drawer">
+      <figure>
+        <img src="polaroid.png" alt="<3">
+        <figcaption>Cuties</figcaption>
+      </figure>
+    </div>
+
+    <div id="bottom-drawer" class="drawer">
+      <h2>To My Favourite Humans</h2>
+      <article tabindex="0">
+        Just a little reminder that I love you all SOOO much, even though I act like a tiny menace sometimes.<br>
+        I'm sorry for the times I get moody or a little difficult to deal with.<br>
+        I know I don't always show it, but I appreciate each and every one of you more than you know.<br>
+        I'm so lucky to have this crazy, loving family even if you all annoy me too.<br>
+        Love you all to the moon and back.<br>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>made with lots of love by adyaa</p>
+  </footer>
+
+</body>
+</html>
