@@ -31,7 +31,10 @@
       text-shadow: 2px 2px 0px #FFFFFF;
     }
 
-    header h1, header h2, footer p, header p {
+    header h1,
+    header h2,
+    footer p,
+    header p {
       margin: 4px 0;
     }
 
@@ -136,7 +139,13 @@
       background-color: #FFFFFF;
       padding: 18px;
       box-shadow: 0 4px 12px rgba(158, 11, 22, 0.2);
-      transition: 0.4s;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+
+    .drawer::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
     }
 
     .drawer h2 {
@@ -163,33 +172,11 @@
       line-height: 1.3;
     }
 
-    #bottom-drawer {
-      bottom: 20px;
-      left: 60px;
-      width: 340px;
-      height: 200px;
-      font-size: 15px;
-      line-height: 1.3;
-    }
-
-    #bottom-drawer::before {
-      content: "";
-      position: absolute;
-      bottom: -20px;
+    #top-drawer:hover::before {
+      top: 0;
       left: 0;
       width: 100%;
-      height: 35px;
-    }
-
-    #bottom-drawer article,
-    #bottom-drawer h2 {
-      opacity: 0;
-      transition: 0.2s;
-    }
-
-    #bottom-drawer:hover article,
-    #bottom-drawer:hover h2 {
-      opacity: 1;
+      height: calc(100% + 220px);
     }
 
     #left-drawer {
@@ -199,6 +186,13 @@
       height: 190px;
     }
 
+    #left-drawer:hover::before {
+      top: 0;
+      left: 0;
+      width: calc(100% + 185px);
+      height: 100%;
+    }
+
     #right-drawer {
       top: 35px;
       right: -12px;
@@ -206,25 +200,64 @@
       height: 190px;
     }
 
+    #right-drawer:hover::before {
+      top: 0;
+      right: 0;
+      width: calc(100% + 185px);
+      height: 100%;
+    }
+
+    #bottom-drawer {
+      bottom: 20px;
+      left: 60px;
+      width: 340px;
+      height: 225px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    #bottom-drawer::before {
+      bottom: -20px;
+      left: 0;
+      width: 100%;
+      height: 35px;
+    }
+
+    #bottom-drawer:hover::before {
+      top: -235px;
+      bottom: 0;
+      height: auto;
+    }
+
+    #bottom-drawer article,
+    #bottom-drawer h2 {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #bottom-drawer:hover article,
+    #bottom-drawer:hover h2 {
+      opacity: 1;
+    }
+
     .drawer:hover {
       z-index: 3;
     }
 
     #top-drawer:hover {
-      top: -225px;
+      transform: translateY(-215px);
     }
 
     #bottom-drawer:hover {
-      bottom: -215px;
-      height: 225px;
+      transform: translateY(235px);
     }
 
     #left-drawer:hover {
-      left: -190px;
+      transform: translateX(-180px);
     }
 
     #right-drawer:hover {
-      right: -190px;
+      transform: translateX(180px);
     }
 
     footer {
@@ -236,7 +269,6 @@
   </style>
 </head>
 <body>
-
   <header>
     <h1>Peekabo</h1>
     <p>me and my favorite gang &lt;3</p>
@@ -246,7 +278,7 @@
     <h2>desks</h2>
     <nav>
       <a href="index.html">desk 1</a>
-      
+      <a href="desk2.html">desk 2</a>
     </nav>
   </aside>
 
@@ -301,6 +333,5 @@
   <footer>
     <p>made with lots of love by adyaa</p>
   </footer>
-
 </body>
 </html>
